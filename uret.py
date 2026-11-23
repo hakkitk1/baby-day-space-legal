@@ -7,7 +7,7 @@ delete (hesap ve veri silme), child-safety (çocuk güvenliği standartları).
 from pathlib import Path
 
 EPOSTA = "hakkitabak209@gmail.com"
-TARIH = {"tr": "23 Kasım 2026", "en": "November 23, 2026"}
+TARIH = {"tr": "24 Kasım 2026", "en": "November 24, 2026"}
 KOK = Path(__file__).parent
 
 CSS = """
@@ -119,13 +119,24 @@ GIZLILIK = {
             "<tr><td>E-posta adresi (yalnız hesabını e-postana bağlarsan)</td><td>Başka cihazda/webde aynı profile giriş</td></tr>"
             "</table>",
             "Topluluğa fotoğraf yükleme bu sürümde kapalıdır. Topluluk içeriği diğer kullanıcılara açıktır; kişisel bilgilerini (tam ad, telefon, adres) paylaşma. Telefon numarası ve e-posta içeren gönderiler sistem tarafından reddedilir.")
+    + bolum("Ebeveyn eşleşmesi (isteğe bağlı) için işlenen veriler",
+            "Eşleşme, yakınındaki ebeveynlerle <b>yalnız arkadaşlık</b> kurmak içindir. Kullanmak için e-posta adresini ya da telefonunu doğrulaman, 18 yaşından büyük olduğunu beyan etmen ve eşleşme kurallarını kabul etmen gerekir.",
+            "<table><tr><th>Veri</th><th>Amaç</th></tr>"
+            "<tr><td>Doğrulanmış e-posta adresi veya telefon numarası</td><td>Gerçek ve yetişkin kullanıcı güvencesi, kötüye kullanımı önleme</td></tr>"
+            "<tr><td>Tek profil fotoğrafı (sen ve bebeğin), isteğe bağlı bebek yüzü bulanıklaştırma</td><td>Profilin; yayından önce moderatör onayı</td></tr>"
+            "<tr><td>İl ve ilçe (tam konum ya da koordinat <b>alınmaz</b>), bebeğin doğum ayı, ilgi etiketleri, kısa tanıtım</td><td>Yakındaki ve bebeği yaşıt ebeveynleri önermek</td></tr>"
+            "<tr><td>Kaydırma kararların (merhaba / geç), eşleşmelerin, sohbet mesajların</td><td>Eşleşme ve sohbet hizmeti</td></tr>"
+            "<tr><td>Bildirimlerin ve engellediğin hesaplar</td><td>Moderasyon ve güvenlik</td></tr>"
+            "</table>",
+            "Fotoğrafın herkese açık değildir: yalnız kendi fotoğrafı onaylanmış, doğrulanmış ve eşleşme ölçütlerine uyan ebeveynler ile eşleştiğin kişiler kısa süreli, imzalı bağlantıyla görebilir. Fotoğraflar filigranlı gösterilir ve uygulamadan indirilemez. Sohbet mesajlarını yalnız sen ve eşleştiğin kişi görebilir; moderatörler yalnız bildirilen mesajları inceler.")
     + bolum("Hizmet sağlayıcı ve konum",
             "Topluluk verileri Supabase (Supabase Inc.) altyapısında, Avrupa Birliği'nde (İrlanda, eu-west-1) saklanır. Supabase verileri yalnız bizim adımıza işler.")
     + bolum("Hukuki dayanak (KVKK / GDPR)",
             "Topluluk hizmetini sunmak için sözleşmenin ifası; güvenlik ve moderasyon için meşru menfaat. Cihazdaki kayıtlar bizim tarafımızdan işlenmez.")
     + bolum("Saklama ve silme",
-            f'Topluluk verilerin hesabını silene kadar tutulur. Ayarlar › Hesabı sil profilini, gönderilerini, yanıtlarını, beğenilerini, bildirimlerini ve kimliğini anında ve kalıcı olarak siler. Ayrıntı: <a href="{dosya("delete", "tr")}">Hesap silme</a>.')
-    + bolum("İzinler", ul("Bildirimler: süren uyku zamanlayıcısını göstermek için (yerel bildirim)."))
+            f'Topluluk ve eşleşme verilerin hesabını silene kadar tutulur. Ayarlar › Hesabı sil profilini, gönderilerini, yanıtlarını, beğenilerini, eşleşme fotoğrafını, eşleşmelerini, sohbet mesajlarını, bildirimlerini ve kimliğini anında ve kalıcı olarak siler. Ayrıntı: <a href="{dosya("delete", "tr")}">Hesap silme</a>.')
+    + bolum("İzinler", ul("Bildirimler: süren uyku zamanlayıcısını göstermek için (yerel bildirim).",
+                          "Fotoğraflar / kamera: yalnız eşleşme profil fotoğrafını seçtiğinde ya da çektiğinde."))
     + bolum("Haklarınız",
             f"Verilerine erişme, düzeltme, silme, işlemeye itiraz etme ve şikâyette bulunma hakkın vardır (KVKK md. 11, GDPR md. 15–22). Talebin için: {M}.")
     + bolum("Çocuklar", "Baby Day Space ebeveynler ve bakım verenler içindir; 18 yaş altındaki kişilere yönelik değildir ve bilerek çocuklardan veri toplamaz.")
@@ -146,13 +157,24 @@ GIZLILIK = {
             "<tr><td>Email address (only if you link your account to email)</td><td>Sign in to the same profile on another device/web</td></tr>"
             "</table>",
             "Photo uploads to the community are not available in this version. Community content is visible to other users; do not share personal details (full name, phone, address). Posts containing phone numbers or email addresses are rejected automatically.")
+    + bolum("Data processed for parent matching (optional)",
+            "Matching helps you make <b>friendships only</b> with parents near you. To use it you must verify your email address or phone number, confirm you are over 18 and accept the matching rules.",
+            "<table><tr><th>Data</th><th>Purpose</th></tr>"
+            "<tr><td>Verified email address or phone number</td><td>Assurance of real, adult users; abuse prevention</td></tr>"
+            "<tr><td>One profile photo (you with your baby), optional baby-face blur</td><td>Your profile; reviewed by a moderator before it is shown</td></tr>"
+            "<tr><td>Province and district (exact location or coordinates are <b>never</b> collected), your baby's birth month, interest tags, short intro</td><td>Suggesting nearby parents with babies of a similar age</td></tr>"
+            "<tr><td>Your swipe decisions (hello / pass), matches, chat messages</td><td>Matching and chat service</td></tr>"
+            "<tr><td>Your reports and accounts you block</td><td>Moderation and safety</td></tr>"
+            "</table>",
+            "Your photo is not public: only verified parents whose own photo has been approved and who meet the matching criteria, and the people you match with, can view it through a short-lived signed link. Photos are shown with a watermark and cannot be downloaded from the app. Chat messages are visible only to you and your match; moderators review only messages that are reported.")
     + bolum("Service provider and location",
             "Community data is stored with Supabase (Supabase Inc.) in the European Union (Ireland, eu-west-1). Supabase processes the data only on our behalf.")
     + bolum("Legal basis (GDPR)",
             "Performance of a contract to provide the community; legitimate interest for safety and moderation. On-device records are not processed by us.")
     + bolum("Retention and deletion",
-            f'Community data is kept until you delete your account. Settings › Delete account immediately and permanently deletes your profile, posts, replies, likes, reports and identity. Details: <a href="{dosya("delete", "en")}">Account deletion</a>.')
-    + bolum("Permissions", ul("Notifications: to show a running sleep timer (local notification)."))
+            f'Community and matching data is kept until you delete your account. Settings › Delete account immediately and permanently deletes your profile, posts, replies, likes, matching photo, matches, chat messages, reports and identity. Details: <a href="{dosya("delete", "en")}">Account deletion</a>.')
+    + bolum("Permissions", ul("Notifications: to show a running sleep timer (local notification).",
+                              "Photos / camera: only when you pick or take your matching profile photo."))
     + bolum("Your rights",
             f"You have the right to access, rectify, erase, object and lodge a complaint (GDPR Art. 15–22, KVKK Art. 11). Requests: {M}.")
     + bolum("Children", "Baby Day Space is for parents and caregivers; it is not directed to people under 18 and does not knowingly collect data from children.")
@@ -169,12 +191,19 @@ KOSULLAR = {
                "Cinsel içerik, çıplaklık; çocukları içeren her türlü cinsel ya da istismar niteliğinde içerik (yetkililere bildirilir)",
                "Şiddet, kendine zarar verme teşviki, tehdit",
                "Spam, reklam, bağlantı ile yönlendirme, dolandırıcılık, ilaç ya da ürün satışı",
-               "Kişisel bilgi paylaşımı (telefon, adres, e-posta, tam ad) — kendine ait olsa bile",
+               "Toplulukta kişisel bilgi paylaşımı (telefon, adres, e-posta, tam ad) — kendine ait olsa bile (eşleşme sohbetinde telefon paylaşımı serbesttir, aşağıya bak)",
                "Tehlikeli tıbbi tavsiye, sahte sağlık iddiaları",
                "Başkasının fotoğrafını izinsiz paylaşmak; bebeklerin çıplak fotoğrafları"),
             "Sakıncalı ifade ya da bağlantı içeren gönderiler otomatik olarak incelemeye alınır ve onaylanana kadar yayımlanmaz.")
     + bolum("Bildirme, engelleme ve moderasyon",
             f"Her gönderi ve yanıtı ⋯ › Bildir ile bildirebilir, kötüye kullanan hesapları ⋯ › Kullanıcıyı engelle ile engelleyebilirsin. Bildirimleri <b>24 saat içinde</b> inceler, kuralları çiğneyen içeriği kaldırır ve gerekiyorsa hesabı kapatırız. Birden çok bildirim alan içerik inceleme bitene kadar herkesten gizlenir. Ulaşmak için: {M}.")
+    + bolum("Ebeveyn eşleşmesi kuralları",
+            ul("Eşleşme <b>yalnız arkadaşlık</b> içindir; flört, romantik ya da cinsel amaçlı yaklaşım yasaktır ve hesabın kapatılmasına yol açar.",
+               "18 yaşından büyük olmalı, e-postanı ya da telefonunu doğrulamalısın.",
+               "Tek fotoğraf yükleyebilirsin; fotoğraf sen ve bebeğin olmalıdır. Bebeğin giyinik olmalı; başkasının ya da internetten alınmış fotoğraf yasaktır. Her fotoğraf yayından önce moderatör onayından geçer.",
+               "Sohbet yalnız karşılıklı eşleşmeden sonra açılır. Telefon numaranı sohbette paylaşmak senin kararındır; yalnız güvendiğin kişiyle paylaş. E-posta ve bağlantı paylaşımı engellidir.",
+               "Buluşacaksan kamuya açık bir yerde buluş ve bir yakınına haber ver.",
+               "Rahatsız eden kişiyi her ekrandan bildirebilir ve engelleyebilirsin; engel sohbeti iki yönde kapatır."))
     + bolum("Senin içeriğin", "Paylaştığın içeriğin sahibi sensin. Topluluk hizmetinde gösterilmesi için bize sınırlı, ücretsiz bir kullanım izni verirsin. İçeriğini istediğin zaman silebilirsin; hesabını silmek tüm içeriğini kaldırır.")
     + bolum("Hesabın", "Topluluk hesabı takma adla açılır. 18 yaşından büyük olmalısın. Hesabını Ayarlar › Hesabı sil ile kalıcı olarak silebilirsin.")
     + bolum("Sorumluluğun sınırı", "Uygulama \"olduğu gibi\" sunulur. Kullanıcıların paylaştığı içerikten, yasaların izin verdiği ölçüde, sorumlu değiliz; ancak bildirilen içeriği kurallarımıza göre ele alırız.")
@@ -188,12 +217,19 @@ KOSULLAR = {
                "Sexual content, nudity; any sexual or exploitative content involving children (reported to authorities)",
                "Violence, encouragement of self-harm, threats",
                "Spam, advertising, link redirects, scams, selling medicines or products",
-               "Sharing personal information (phone, address, email, full name) — even your own",
+               "Sharing personal information in the community (phone, address, email, full name) — even your own (sharing a phone number in a matching chat is allowed, see below)",
                "Dangerous medical advice, false health claims",
                "Sharing other people's photos without consent; nude photos of babies"),
             "Posts containing objectionable terms or links are automatically held for review and are not published until approved.")
     + bolum("Reporting, blocking and moderation",
             f"You can report any post or reply via ⋯ › Report and block abusive accounts via ⋯ › Block user. We review reports <b>within 24 hours</b>, remove content that breaks the rules and terminate accounts where needed. Content with multiple reports is hidden from everyone until reviewed. Contact: {M}.")
+    + bolum("Parent matching rules",
+            ul("Matching is for <b>friendship only</b>; dating, romantic or sexual approaches are prohibited and lead to account termination.",
+               "You must be over 18 and verify your email or phone number.",
+               "You can upload one photo, and it must show you with your baby. Your baby must be clothed; photos of other people or taken from the internet are prohibited. Every photo is reviewed by a moderator before it is shown.",
+               "Chat opens only after a mutual match. Sharing your phone number in a chat is your choice; share it only with someone you trust. Sharing emails and links is blocked.",
+               "If you meet, meet in a public place and tell someone close to you.",
+               "You can report and block anyone from every screen; blocking closes the chat in both directions."))
     + bolum("Your content", "You own what you post. You grant us a limited, free licence to display it in the community service. You can delete your content any time; deleting your account removes all of it.")
     + bolum("Your account", "Community accounts use a nickname. You must be over 18. You can permanently delete your account via Settings › Delete account.")
     + bolum("Limitation of liability", "The app is provided \"as is\". To the extent permitted by law we are not liable for content posted by users; we handle reported content according to these rules.")
@@ -205,12 +241,14 @@ KOSULLAR = {
 SILME = {
     "tr": bolum("Uygulamadan silme (önerilen)", ul("Baby Day Space'i aç.", "Ayarlar › Hesabı sil'e dokun.", "Onayla. Silme anında ve kalıcıdır."))
     + bolum("Silinen veriler", ul("Topluluk profilin, takma adın, gönderilerin, yanıtların, anket oyların, beğenilerin, kaydettiklerin",
+                                  "Eşleşme profilin ve fotoğrafın, kaydırma kararların, eşleşmelerin ve sohbet mesajların",
                                   "Bildirimlerin, engel listen, koşul kabul kaydın, hesabına bağlı e-posta",
                                   "Cihazdaki tüm aktivite kayıtları ve ayarlar"),
             "Saklanan veri yoktur: silme sonrası yedek ya da arşiv tutulmaz.")
     + bolum("Uygulamaya erişemiyorsan", f"Uygulamayı sildiysen ya da açamıyorsan {M} adresine \"Hesap silme\" konulu bir e-posta gönder; topluluktaki takma adını yaz. Talebini 7 gün içinde tamamlar ve sana bildiririz."),
     "en": bolum("Delete in the app (recommended)", ul("Open Baby Day Space.", "Go to Settings › Delete account.", "Confirm. Deletion is immediate and permanent."))
     + bolum("What is deleted", ul("Your community profile, nickname, posts, replies, poll votes, likes, saved posts",
+                                  "Your matching profile and photo, swipe decisions, matches and chat messages",
                                   "Your reports, block list, terms acceptance record, linked email",
                                   "All activity records and settings on the device"),
             "Nothing is retained: no backup or archive is kept after deletion.")
@@ -224,13 +262,25 @@ COCUK = {
                    "Bebek ve çocukların çıplak ya da mahrem fotoğraflarının paylaşımı yasaktır.",
                    "Kullanıcılar içerikleri uygulama içinden bildirebilir; bildirimler 24 saat içinde incelenir.",
                    "Tespit edilen CSAM ilgili yasal mercilere ve gerektiğinde NCMEC'e bildirilir."),
-                f"Çocuk güvenliği irtibat noktası: {M}"),
+                f"Çocuk güvenliği irtibat noktası: {M}")
+    + bolum("Ebeveyn eşleşmesindeki ek önlemler",
+            ul("Eşleşme yalnız doğrulanmış, 18 yaşından büyük ebeveynlere açıktır ve yalnız arkadaşlık içindir.",
+               "Bebek içeren her profil fotoğrafı yayından önce bir moderatör tarafından incelenir; onaylanmayan fotoğraf kimseye gösterilmez.",
+               "Fotoğraflar herkese açık değildir: yalnız kendi fotoğrafı onaylı, ölçüte uyan doğrulanmış ebeveynler kısa süreli imzalı bağlantıyla, filigranlı olarak görebilir; indirme kapalıdır; ebeveyn bebeğin yüzünü bulanıklaştırabilir.",
+               "Tam konum alınmaz; yalnız il ve ilçe kullanılır.",
+               "Her profil ve mesaj \"çocuk güvenliği\" nedeniyle bildirilebilir; birden çok bildirim alan profil inceleme bitene kadar otomatik gizlenir.")),
     "en": bolum("Our standards", "Baby Day Space has zero tolerance for child sexual abuse and exploitation (CSAE) and child sexual abuse material (CSAM).",
                 ul("Any content that sexualises children is prohibited and removed immediately; the account is permanently terminated.",
                    "Sharing nude or intimate photos of babies or children is prohibited.",
                    "Users can report content in the app; reports are reviewed within 24 hours.",
                    "Identified CSAM is reported to the relevant authorities and, where applicable, to NCMEC."),
-                f"Child safety point of contact: {M}"),
+                f"Child safety point of contact: {M}")
+    + bolum("Additional safeguards in parent matching",
+            ul("Matching is open only to verified parents over 18 and is for friendship only.",
+               "Every profile photo that includes a baby is reviewed by a moderator before it is shown; photos that are not approved are shown to no one.",
+               "Photos are not public: only verified parents whose own photo is approved and who meet the criteria can view them, through a short-lived signed link and with a watermark; downloading is disabled; parents can blur their baby's face.",
+               "Exact location is never collected; only province and district are used.",
+               "Any profile or message can be reported for \"child safety\"; a profile with multiple reports is hidden automatically until reviewed.")),
 }
 
 ICERIK = {"index": DESTEK, "privacy": GIZLILIK, "terms": KOSULLAR, "delete": SILME, "child-safety": COCUK}
