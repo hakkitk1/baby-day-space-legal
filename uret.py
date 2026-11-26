@@ -7,7 +7,7 @@ delete (hesap ve veri silme), child-safety (çocuk güvenliği standartları).
 from pathlib import Path
 
 EPOSTA = "hakkitabak209@gmail.com"
-TARIH = {"tr": "24 Kasım 2026", "en": "November 24, 2026"}
+TARIH = {"tr": "26 Kasım 2026", "en": "November 26, 2026"}
 KOK = Path(__file__).parent
 
 CSS = """
@@ -120,11 +120,11 @@ GIZLILIK = {
             "</table>",
             "Topluluğa fotoğraf yükleme bu sürümde kapalıdır. Topluluk içeriği diğer kullanıcılara açıktır; kişisel bilgilerini (tam ad, telefon, adres) paylaşma. Telefon numarası ve e-posta içeren gönderiler sistem tarafından reddedilir.")
     + bolum("Ebeveyn eşleşmesi (isteğe bağlı) için işlenen veriler",
-            "Eşleşme, yakınındaki ebeveynlerle <b>yalnız arkadaşlık</b> kurmak içindir. Kullanmak için e-posta adresini ya da telefonunu doğrulaman, 18 yaşından büyük olduğunu beyan etmen ve eşleşme kurallarını kabul etmen gerekir.",
+            "Eşleşme, yakınındaki ebeveynlerle <b>yalnız arkadaşlık</b> kurmak içindir. Kullanmak için e-posta adresini doğrulaman, 18 yaşından büyük olduğunu beyan etmen ve eşleşme kurallarını kabul etmen gerekir.",
             "<table><tr><th>Veri</th><th>Amaç</th></tr>"
-            "<tr><td>Doğrulanmış e-posta adresi veya telefon numarası</td><td>Gerçek ve yetişkin kullanıcı güvencesi, kötüye kullanımı önleme</td></tr>"
+            "<tr><td>Doğrulanmış e-posta adresi ve parola ile açılan hesap</td><td>Gerçek kullanıcı güvencesi, kötüye kullanımı önleme</td></tr>"
             "<tr><td>Tek profil fotoğrafı (sen ve bebeğin), isteğe bağlı bebek yüzü bulanıklaştırma</td><td>Profilin; yayından önce moderatör onayı</td></tr>"
-            "<tr><td>İl ve ilçe (tam konum ya da koordinat <b>alınmaz</b>), bebeğin doğum ayı, ilgi etiketleri, kısa tanıtım</td><td>Yakındaki ve bebeği yaşıt ebeveynleri önermek</td></tr>"
+            "<tr><td>Ülke, bölge ve şehir (tam konum ya da koordinat <b>alınmaz</b>; konumu sen seçersin), bebeğin doğum ayı, ilgi etiketleri, kısa tanıtım</td><td>Yakındaki ve bebeği yaşıt ebeveynleri önermek</td></tr>"
             "<tr><td>Kaydırma kararların (merhaba / geç), eşleşmelerin, sohbet mesajların</td><td>Eşleşme ve sohbet hizmeti</td></tr>"
             "<tr><td>Bildirimlerin ve engellediğin hesaplar</td><td>Moderasyon ve güvenlik</td></tr>"
             "</table>",
@@ -158,11 +158,11 @@ GIZLILIK = {
             "</table>",
             "Photo uploads to the community are not available in this version. Community content is visible to other users; do not share personal details (full name, phone, address). Posts containing phone numbers or email addresses are rejected automatically.")
     + bolum("Data processed for parent matching (optional)",
-            "Matching helps you make <b>friendships only</b> with parents near you. To use it you must verify your email address or phone number, confirm you are over 18 and accept the matching rules.",
+            "Matching helps you make <b>friendships only</b> with parents near you. To use it you must verify your email address, confirm you are over 18 and accept the matching rules.",
             "<table><tr><th>Data</th><th>Purpose</th></tr>"
-            "<tr><td>Verified email address or phone number</td><td>Assurance of real, adult users; abuse prevention</td></tr>"
+            "<tr><td>Verified email address and a password-protected account</td><td>Assurance of real users; abuse prevention</td></tr>"
             "<tr><td>One profile photo (you with your baby), optional baby-face blur</td><td>Your profile; reviewed by a moderator before it is shown</td></tr>"
-            "<tr><td>Province and district (exact location or coordinates are <b>never</b> collected), your baby's birth month, interest tags, short intro</td><td>Suggesting nearby parents with babies of a similar age</td></tr>"
+            "<tr><td>Country, region and city (exact location or coordinates are <b>never</b> collected; you choose them), your baby's birth month, interest tags, short intro</td><td>Suggesting nearby parents with babies of a similar age</td></tr>"
             "<tr><td>Your swipe decisions (hello / pass), matches, chat messages</td><td>Matching and chat service</td></tr>"
             "<tr><td>Your reports and accounts you block</td><td>Moderation and safety</td></tr>"
             "</table>",
@@ -199,7 +199,7 @@ KOSULLAR = {
             f"Her gönderi ve yanıtı ⋯ › Bildir ile bildirebilir, kötüye kullanan hesapları ⋯ › Kullanıcıyı engelle ile engelleyebilirsin. Bildirimleri <b>24 saat içinde</b> inceler, kuralları çiğneyen içeriği kaldırır ve gerekiyorsa hesabı kapatırız. Birden çok bildirim alan içerik inceleme bitene kadar herkesten gizlenir. Ulaşmak için: {M}.")
     + bolum("Ebeveyn eşleşmesi kuralları",
             ul("Eşleşme <b>yalnız arkadaşlık</b> içindir; flört, romantik ya da cinsel amaçlı yaklaşım yasaktır ve hesabın kapatılmasına yol açar.",
-               "18 yaşından büyük olmalı, e-postanı ya da telefonunu doğrulamalısın.",
+               "18 yaşından büyük olmalı ve e-postanı doğrulamalısın.",
                "Tek fotoğraf yükleyebilirsin; fotoğraf sen ve bebeğin olmalıdır. Bebeğin giyinik olmalı; başkasının ya da internetten alınmış fotoğraf yasaktır. Her fotoğraf yayından önce moderatör onayından geçer.",
                "Sohbet yalnız karşılıklı eşleşmeden sonra açılır. Telefon numaranı sohbette paylaşmak senin kararındır; yalnız güvendiğin kişiyle paylaş. E-posta ve bağlantı paylaşımı engellidir.",
                "Buluşacaksan kamuya açık bir yerde buluş ve bir yakınına haber ver.",
@@ -225,7 +225,7 @@ KOSULLAR = {
             f"You can report any post or reply via ⋯ › Report and block abusive accounts via ⋯ › Block user. We review reports <b>within 24 hours</b>, remove content that breaks the rules and terminate accounts where needed. Content with multiple reports is hidden from everyone until reviewed. Contact: {M}.")
     + bolum("Parent matching rules",
             ul("Matching is for <b>friendship only</b>; dating, romantic or sexual approaches are prohibited and lead to account termination.",
-               "You must be over 18 and verify your email or phone number.",
+               "You must be over 18 and verify your email address.",
                "You can upload one photo, and it must show you with your baby. Your baby must be clothed; photos of other people or taken from the internet are prohibited. Every photo is reviewed by a moderator before it is shown.",
                "Chat opens only after a mutual match. Sharing your phone number in a chat is your choice; share it only with someone you trust. Sharing emails and links is blocked.",
                "If you meet, meet in a public place and tell someone close to you.",
@@ -267,7 +267,7 @@ COCUK = {
             ul("Eşleşme yalnız doğrulanmış, 18 yaşından büyük ebeveynlere açıktır ve yalnız arkadaşlık içindir.",
                "Bebek içeren her profil fotoğrafı yayından önce bir moderatör tarafından incelenir; onaylanmayan fotoğraf kimseye gösterilmez.",
                "Fotoğraflar herkese açık değildir: yalnız kendi fotoğrafı onaylı, ölçüte uyan doğrulanmış ebeveynler kısa süreli imzalı bağlantıyla, filigranlı olarak görebilir; indirme kapalıdır; ebeveyn bebeğin yüzünü bulanıklaştırabilir.",
-               "Tam konum alınmaz; yalnız il ve ilçe kullanılır.",
+               "Tam konum alınmaz; yalnız kullanıcının seçtiği ülke, bölge ve şehir kullanılır.",
                "Her profil ve mesaj \"çocuk güvenliği\" nedeniyle bildirilebilir; birden çok bildirim alan profil inceleme bitene kadar otomatik gizlenir.")),
     "en": bolum("Our standards", "Baby Day Space has zero tolerance for child sexual abuse and exploitation (CSAE) and child sexual abuse material (CSAM).",
                 ul("Any content that sexualises children is prohibited and removed immediately; the account is permanently terminated.",
@@ -279,7 +279,7 @@ COCUK = {
             ul("Matching is open only to verified parents over 18 and is for friendship only.",
                "Every profile photo that includes a baby is reviewed by a moderator before it is shown; photos that are not approved are shown to no one.",
                "Photos are not public: only verified parents whose own photo is approved and who meet the criteria can view them, through a short-lived signed link and with a watermark; downloading is disabled; parents can blur their baby's face.",
-               "Exact location is never collected; only province and district are used.",
+               "Exact location is never collected; only the country, region and city the user selects are used.",
                "Any profile or message can be reported for \"child safety\"; a profile with multiple reports is hidden automatically until reviewed.")),
 }
 
